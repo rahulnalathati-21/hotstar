@@ -1,11 +1,9 @@
-FROM ubuntu:22.04
+FROM tomcat:9.0
 
-RUN apt-get update && \
-    apt-get install -y tomcat9 default-jdk-headless && \
-    apt-get clean
+# Remove default apps (optional but clean)
+RUN rm -rf /usr/local/tomcat/webapps/*
 
-COPY target/myapp.war /var/lib/tomcat9/webapps/ROOT.war
+# Copy your WAR file
+COPY target/myapp.war /usr/local/tomcat/webapps/ROOT.war
 
 EXPOSE 8080
-
-CMD ["catalina.sh", "run"]
